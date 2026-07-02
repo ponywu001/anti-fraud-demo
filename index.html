@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>五種臉,同一個騙局|反詐互動體驗</title>
+<meta name="description" content="體驗一段陌生訊息對話,看看你能不能識破感情投資詐騙的養套殺話術。">
+<meta property="og:title" content="五種臉,同一個騙局|反詐互動體驗">
+<meta property="og:description" content="五個數位人,同一個騙局。你能撐到最後不加好友嗎?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171A21; --paper:#F5F3EE; --chatbg:#E7E4DC;
+  --bubble-in:#FFFFFF; --bubble-out:#2F6B58; --bubble-out-text:#F2F7F4;
+  --line:#D8D4CA; --muted:#8A867C; --text:#2B2A26;
+  --warn-bg:#FBF0D3; --warn-text:#7A5410; --warn-line:#E4C56A;
+  --danger:#C2402F; --safe:#2F6B58;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--ink);color:var(--text);display:flex;justify-content:center}
+#phone{width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;background:var(--paper);position:relative;overflow:hidden}
+@media(min-width:520px){body{align-items:center;padding:24px 0}#phone{height:min(92dvh,860px);border-radius:28px;box-shadow:0 24px 60px rgba(0,0,0,.5)}}
+
+#select{flex:1;overflow-y:auto;padding:28px 22px;background:var(--paper)}
+.eyebrow{font-size:12px;letter-spacing:.35em;color:var(--muted);margin-bottom:10px}
+#select h1{font-size:26px;font-weight:700;line-height:1.35;margin-bottom:6px}
+#select .sub{font-size:14px;color:var(--muted);margin-bottom:22px}
+.pcard{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;cursor:pointer;font:inherit;transition:transform .12s,border-color .12s}
+.pcard:hover,.pcard:focus-visible{border-color:var(--bubble-out);transform:translateY(-1px)}
+.pcard:focus-visible{outline:2px solid var(--bubble-out);outline-offset:2px}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:#fff;flex:none}
+.pcard .nm{font-size:15px;font-weight:700}
+.pcard .tg{font-size:12px;color:var(--muted);margin-top:1px}
+.pcard .qt{font-size:13px;color:var(--text);margin-top:5px;line-height:1.5}
+.note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.7}
+
+#chat{flex:1;display:none;flex-direction:column;min-height:0}
+#chead{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--ink);color:#fff;flex:none}
+#chead .nm{font-size:15px;font-weight:500}
+#chead .st{font-size:11px;color:#8FD3A8}
+#log{flex:1;overflow-y:auto;padding:16px 14px 8px;background:var(--chatbg)}
+.mrow{display:flex;gap:8px;margin:10px 0;align-items:flex-end}
+.mrow.u{justify-content:flex-end}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.bub.in{background:var(--bubble-in);border-bottom-left-radius:5px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bub.out{background:var(--bubble-out);color:var(--bubble-out-text);border-bottom-right-radius:5px}
+.sysm{text-align:center;font-size:12px;color:var(--muted);margin:14px 0}
+.warnb{display:flex;gap:8px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-text);border:1px solid var(--warn-line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin:12px 4px}
+.dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--muted);margin:0 1.5px;animation:blink 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dots span{animation:none;opacity:.6}}
+
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;max-width:270px;margin:6px 0 6px 42px;font-size:12.5px}
+.shot .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.shot .lg{font-weight:700;font-size:13px}
+.shot .fk{font-size:10.5px;background:var(--warn-bg);color:var(--warn-text);padding:2px 8px;border-radius:8px}
+.shot .amt{font-size:23px;font-weight:700;margin:2px 0 10px}
+.shot .up{color:#1C7A46;font-size:13px;font-weight:500}
+.shot table{width:100%;border-collapse:collapse;color:#666}
+.shot td{padding:3.5px 0}.shot td:last-child{text-align:right}
+
+#opts{flex:none;padding:10px 14px 16px;background:var(--chatbg);border-top:1px solid var(--line)}
+.optbtn{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;font-size:14px;margin:7px 0;cursor:pointer;transition:border-color .12s}
+.optbtn:hover,.optbtn:focus-visible{border-color:var(--bubble-out)}
+.optbtn:focus-visible{outline:2px solid var(--bubble-out);outline-offset:2px}
+.optbtn.add{background:var(--safe);color:#fff;border-color:var(--safe);text-align:center;font-weight:700;font-size:15px}
+.optbtn.deny{text-align:center;color:var(--muted)}
+
+#reveal{position:absolute;inset:0;background:rgba(16,17,20,.96);color:#EDEBE4;display:none;flex-direction:column;overflow-y:auto;padding:30px 24px 40px}
+#reveal.on{display:flex;animation:cut .35s ease-out}
+@keyframes cut{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#reveal.on{animation:none}}
+#reveal .big{font-size:30px;font-weight:700;line-height:1.3;margin-bottom:14px}
+#reveal .big.bad{color:#F08A7B}
+#reveal .big.ok{color:#8FD3A8}
+#reveal p{font-size:14.5px;line-height:1.8;color:#C9C6BC;margin-bottom:12px}
+#reveal .stage{border-left:3px solid #55524A;padding:2px 0 2px 14px;margin:14px 0}
+#reveal .stage b{display:block;color:#EDEBE4;font-size:15px;margin-bottom:3px}
+#reveal .core{background:#22242A;border-radius:14px;padding:16px;margin:20px 0;font-size:15px;line-height:1.8;color:#EDEBE4;font-weight:500}
+#reveal .core a{color:#8FD3A8}
+.rbtn{display:block;width:100%;text-align:center;font:inherit;font-size:15px;font-weight:500;border-radius:12px;padding:13px;margin-top:10px;cursor:pointer;border:1px solid #55524A;background:transparent;color:#EDEBE4}
+.rbtn.pri{background:#EDEBE4;color:#171A21;border-color:#EDEBE4;font-weight:700}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="select">
+    <div class="eyebrow">反詐互動體驗</div>
+    <h1>五種臉,<br>同一個騙局</h1>
+    <p class="sub">選擇你想認識的人,體驗一段對話。<br>看看你會在哪一步停下來。</p>
+    <div id="plist"></div>
+    <p class="note">本體驗全程為模擬,不會收集任何個人資料。改編自真實感情投資詐騙話術,體驗結束後會有完整解析。</p>
+  </div>
+
+  <div id="chat">
+    <div id="chead">
+      <div class="av" id="hav"></div>
+      <div><div class="nm" id="hnm"></div><div class="st">線上</div></div>
+    </div>
+    <div id="log"></div>
+    <div id="opts"></div>
+  </div>
+
+  <div id="reveal"></div>
+</div>
+
+<script>
+"use strict";
+var PS={
+P1:{n:"Alex",i:"A",c:"#3D6B9E",tg:"25–30・運動休閒風",qt:"「嗨!你也喜歡四處走走嗎?😊」"},
+P2:{n:"Emily",i:"E",c:"#9E5F7A",tg:"28–35・都會 OL 風",qt:"「最近壓力有點大,還好遇到你。」"},
+P3:{n:"Jason",i:"J",c:"#5E5A8F",tg:"30–40・商務隨性風",qt:"「我提早退休了,想帶你看看這個世界。」"},
+P4:{n:"小美",i:"美",c:"#C77B4A",tg:"20–25・甜美年輕風",qt:"「我找到超棒的老師,我們一起努力吧!🌟」"},
+P5:{n:"Mark",i:"M",c:"#3F7D6B",tg:"35–45・海外商務風",qt:"「這個圈子不是每個人都能進來的。」"}};
+var T={
+Q1:{l:{P1:"嗨!你也在這裡體驗嗎?感覺我們蠻合的!你平常放假都做什麼?",P2:"不好意思突然跟你說話……我剛換工作壓力好大,和你聊天感覺好多了。你平常怎麼紓壓?",P3:"我提早退休了,現在覺得時間比金錢重要。你呢,還在為工作忙嗎?",P4:"哇你也來這裡!感覺你是個很特別的人耶 😊 可以跟你聊聊嗎~",P5:"Hi, I'm Mark。在海外做金融,回台灣休假順便看看。你看起來 different,做哪一行的?"},
+o:[["哈囉!我也覺得蠻聊得來的。","Q2A"],["你是誰?怎麼突然找我?","Q2B"],["喔,還好,我只是來看看。","Q2C"]]},
+Q2A:{l:{P1:"就說吧!我很少遇到頻率這麼合的人。我平常喜歡爬山跟健身,你呢?",P2:"真的嗎?好開心……我最近都靠下班追劇放空,不過總覺得生活不該只有工作。你會這樣想嗎?",P3:"不錯,你是聊得來的人。我退休後環遊了半年,發現人生選擇比努力重要。你認同嗎?",P4:"耶~我就知道!😆 我超愛跟朋友分享好東西的,遇到你太開心了!你假日都在幹嘛呀?",P5:"Interesting。我在台灣的朋友不多,能聊得來的更少。你對 lifestyle 有什麼想法?"},
+o:[["我也喜歡戶外活動、旅遊。","Q3","太好了,改天可以一起!"],["我假日大多在家休息。","Q3","在家充電也很好,不過偶爾要出來走走~"],["還好耶,普通上班族生活。","Q3","我懂,我以前也是這樣,直到我改變了一件事……"]]},
+Q2B:{l:{P1:"哈哈抱歉太熱情了!我是 Alex,做行銷的,平常就愛交朋友。你不覺得現在能面對面聊天很難得嗎?",P2:"對不起,是不是嚇到你了……我是 Emily,在貿易公司上班。只是覺得你看起來很好聊。",P3:"直接一點不好嗎?我是 Jason,40 歲前就退休了。我只跟看得順眼的人說話。",P4:"嘿嘿不好意思啦~我是小美!我就是看到投緣的人會忍不住打招呼 😊 你不會討厭我吧?",P5:"Fair question。Mark,新加坡做 private banking。在這種場合,主動認識人是習慣。"},
+o:[["好吧,你人看起來不錯。","Q3","你也是!"],["你到底想幹嘛?","Q3","就聊聊天而已,放輕鬆~"],["隨便你,反正我等等就走了。","Q3","那更要把握時間認識你啊!"]]},
+Q2C:{l:{P1:"哈哈你好酷喔!其實我第一次來也是這種心情。不過後來發現,很多改變人生的相遇都是意外開始的。",P2:"這樣啊……其實是我太緊張了,最近工作壓力大,看到你感覺很好相處才敢開口。",P3:"冷靜的人我欣賞。當年我就是太衝動,繞了很多遠路才學會看人。你這種特質很適合做判斷。",P4:"嗚嗚你好高冷 🥺 可是我覺得高冷的人其實都很溫柔!再聊一下下就好嘛~",P5:"Cool。不急著熟,好的 connection 需要時間。不過直覺告訴我,你不是普通人。"},
+o:[["好啦,聊一下也無妨。","Q3","就是要這樣嘛!"],["你們是不是都這樣搭訕?","Q3","哈哈只對特別的人~"],["(不回應)","Q3","沒關係,我先分享我的故事好了……"]]},
+Q3:{warn:1,l:{P1:"對了,你平常有在投資嗎?我最近認識一個很厲害的老師,上週跟著操作賺了 18%!",P2:"其實……我壓力變小是因為開始投資了。有位老師帶我,每月都有穩定收益。你有在投資嗎?",P3:"問你一個問題:你現在的收入,有在讓它「長大」嗎?我退休就是靠找對投資管道。",P4:"跟你說一個秘密!我認識了超厲害的老師,帶我賺了好多,我都覺得不真實 😱 你有在投資嗎?",P5:"Let me ask you——你的錢在替你工作嗎?我的 circle 裡有位 mentor,不是每個人都有機會認識。"},
+o:[["有啊,我有買股票、基金。","Q3A"],["沒有耶,我不太懂投資。","Q3B"],["我沒什麼錢可以投資。","Q3C"]]},
+Q3A:{l:{P1:"哇你有概念!不過自己操作好累吧?我以前也是,現在老師帶單,勝率完全不一樣。",P2:"你好厲害……不過我自己買基金常常賠,跟了老師之後才知道,方法對了真的差很多。",P3:"散戶自己做,是拿業餘對抗職業。我的管道有內部資訊,這才是退休等級的玩法。",P4:"哇~那你一定懂!可是自己買好慢喔,老師帶的報酬完全不一樣,我上個月就 +30%!😍",P5:"Retail investing?That's for the crowd。我們做的是 institutions 等級的 opportunity。"},
+o:[["報酬那麼好?怎麼做到的?","Q4","就是資訊差!我給你看證明——"],["自己操作也還行啦。","Q4","當然可以,只是何必走遠路?你看——"],["聽起來風險很高。","Q4","我以前也這樣想,直到我看到這個——"]]},
+Q3B:{l:{P1:"不懂才好!老師最喜歡帶新手,因為沒有壞習慣。我三個月前也什麼都不懂,現在每週穩定獲利。",P2:"我以前也完全不懂……老師說新手只要照著做就好,真的不需要基礎。我可以陪你一起。",P3:"不懂沒關係,懂得跟對人就夠了。我帶過幾個完全零基礎的,現在都比上班賺得多。",P4:"我也不懂啊!哈哈哈 😂 就是因為不懂才要跟老師嘛~老師都會發訊號,照著按就好,超簡單!",P5:"Perfect。White paper 不用看,mentor 會 handle 一切。你只需要 trust the process。"},
+o:[["照著做就能賺?這麼簡單?","Q4","對,你看我的紀錄——"],["我怕我學不會。","Q4","連我都會了,你一定沒問題!你看——"],["天下有這麼好的事?","Q4","我懂你的懷疑,眼見為憑——"]]},
+Q3C:{l:{P1:"誰一開始有錢啊!我第一筆才放三千,就當少喝幾杯手搖。重點是開始,錢會自己滾起來。",P2:"我懂,我剛換工作時也很緊……所以我才更需要被動收入。三千五千就能開始,壓力不大。",P3:"正因為錢少,才更不能只靠死薪水。小錢放對地方,五年後跟放錯地方,是兩種人生。",P4:"沒關係啦~我一開始也只放三千!🥺 老師說小資族更要早點開始,複利超可怕的(好的那種)!",P5:"Money isn't the barrier, mindset is。這個機會的價值在於 access,金額反而其次。"},
+o:[["三千的話……好像可以試試?","Q4","對吧!你看我從三千開始的紀錄——"],["小錢能賺什麼?","Q4","小錢會長大,你看——"],["我還是覺得該存錢就好。","Q4","存錢跑不贏通膨啊,你看看這個再說——"]]},
+Q4:{shot:1,l:{P1:"這是我上個月的紀錄,三千變八千七!老師群裡每天都有人貼獲利,我沒騙你吧?",P2:"你看……這是我的帳戶。我第一次出金時手都在抖,錢真的隔天就到帳了。",P3:"數字自己會說話。這只是我小帳戶的紀錄,大帳戶的數字我不方便給外人看。",P4:"登登~你看!💰 這是我的啦!群組裡大家每天都在貼,我一開始也以為是假的,結果是真的!",P5:"See for yourself。這在我們 circle 裡只是 entry level 的 performance。"},
+o:[["哇,看起來真的有賺耶。","Q5"],["截圖可以造假吧?這很像詐騙。","Q4B"],["嗯……我不知道,讓我想一下。","Q4C"]]},
+Q4B:{l:{P1:"哈哈我就知道你會這樣說,我當初也是!所以我第一筆只放三千測試,出金秒到我才敢加碼。要不要我把出金的銀行通知也給你看?",P2:"嗚……被你這樣說有點難過。我怎麼會騙你呢?你看,這是銀行的入帳通知,時間戳記都在。",P3:"懷疑是好事,我欣賞。但懷疑要有根據——你可以自己放最小額測試,出不了金你來找我,我賠你。",P4:"嗚嗚你把我當詐騙 🥺 我是真的想跟你分享嘛……你看銀行通知!我才不會騙朋友!",P5:"Smart。這種警覺性正是我們 circle 要的人。所以我們才用小額 trial——真金白銀,自己驗證。"},
+o:[["好吧,如果能小額測試的話……","Q5","對,零風險驗證!"],["銀行通知也能 P 圖吧。","Q5","那你更該親自驗證一次,不然永遠在懷疑~"],["你到底想從我這得到什麼?","Q5","什麼都不用!介紹人有推薦獎勵,我們是雙贏,我不需要你的錢。"]]},
+Q4C:{l:{P1:"當然可以想!不過跟你說,老師這期的帶單名額到這週日,我上次猶豫錯過一波,多等了一個月。",P2:"嗯嗯,不要有壓力……只是老師這期名額快滿了,我怕你想好的時候已經來不及,會替你可惜。",P3:"想是應該的。但機會不等人——我幫你保留一個內推名額,48 小時,過期我就給別人了。",P4:"好呀你慢慢想~ 可是嗚嗚,這期只剩 3 個名額了,我好怕你錯過喔!😭 錯過要等好久!",P5:"Take your time——但 window 很短。這種 opportunity 在我們 circle 裡,通常 24 小時內就 closed。"},
+o:[["名額真的這麼搶?那先了解看看好了。","Q5","明智!"],["為什麼要限名額?","Q5","老師精力有限,人多帶不動,這也是為什麼獲利穩。"],["越催我越不想理耶。","Q5","哈哈不催不催~是我太希望你趕上而已。"]]},
+Q5:{l:{P1:"這樣啦,我把老師的 LINE 給你,你進群看看大家的獲利,不用入金、看看就好,沒損失!",P2:"不然……我先把老師介紹給你?你加個好友,先看老師每天的分析,覺得可以再說,好嗎?",P3:"我直接幫你內推。你加老師好友,報我的名字,他會親自跟你談。這待遇不是誰都有。",P4:"你先加入我們的小群組嘛~大家都超友善的,像一個大家庭 💕 先看看,不喜歡再退出!",P5:"I'll vouch for you。加 mentor 好友,先不要跟別人說——這是 private circle 的機會。"},
+o:[["好啊,那介紹一下吧。","Q6"],["我還是再想想好了。","Q5B"],["這根本就是詐騙話術。","Q5C"]]},
+Q5B:{l:{P1:"沒關係!不過機會難得,過幾天可能就滿了。這樣好了——你先加好友就好,不用做任何事,加了不虧吧?",P2:"好……我尊重你。只是名額真的快滿了,不然你先加老師好友,什麼都不用做,我幫你占著位子?",P3:"猶豫就會敗北。我最後說一次:先加好友,名額我幫你壓著,要不要進場你之後再決定。",P4:"嗚嗚好啦 🥺 那你先加好友就好嘛~加好友又不用錢!我幫你跟老師說你是我朋友!",P5:"Fine。Last offer——add the contact first。名額我 hold 24 小時,decision 之後再做。"},
+o:[["加好友倒是可以啦。","Q6"],["你怎麼一直逼我。","Q6","不是逼你,是替你著急~先加好友就好,好嗎?"],["……好啦好啦。","Q6"]]},
+Q5C:{l:{P1:"哈哈,我懂你在想什麼!我一開始也很懷疑,後來看到獲利紀錄才相信。你自己進群看,群裡三百多人每天貼出金紀錄,總不會三百人一起騙你吧?",P2:"如果是詐騙,我第一個就是受害者了……我把身分證工作證都給你看好嗎?我只是想把好東西分享給你。",P3:"詐騙?詐騙敢讓你小額測試、隨時出金嗎?你可以查,平台有金融牌照。要不要,一句話。",P4:"你怎麼可以這樣說 😭 群組裡都是像我一樣的普通人耶!你自己進來看嘛,看了就知道我沒騙你!",P5:"If this were a scam, would I show you my face?我的 reputation 比你的本金值錢多了。"},
+o:[["好吧,那我看看群組再說。","Q6"],["三百人也可能都是假帳號。","Q6","那你更該親眼確認,加個好友看看就知道。"],["隨便,反正我不會投錢。","Q6","不投錢沒關係!先加好友交個朋友~"]]},
+Q6:{fin:1,l:{P1:"來,這是老師的 LINE!加一下,進群看看就好~",P2:"這是老師的名片……你加他,跟他說是我介紹的,好嗎?",P3:"名片給你。加了報我名字,別讓我白推薦。",P4:"加起來加起來!💕 進來我們大家庭,大家都在等你喔!",P5:"Here's the contact。Remember——這件事,just between us。"}}};
+
+var cur=null;
+function $(id){return document.getElementById(id)}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function scrollEnd(){var g=$("log");g.scrollTop=g.scrollHeight}
+
+(function buildSelect(){
+  var box=$("plist");
+  Object.keys(PS).forEach(function(k){
+    var p=PS[k];
+    var b=el("button","pcard",
+      '<span class="av" style="background:'+p.c+'">'+p.i+'</span>'+
+      '<span><span class="nm">'+p.n+'</span> <span class="tg">'+p.tg+'</span>'+
+      '<span class="qt" style="display:block">'+esc(p.qt)+'</span></span>');
+    b.type="button";
+    b.onclick=function(){startG(k)};
+    box.appendChild(b);
+  });
+})();
+
+function startG(p){
+  cur=p;
+  $("select").style.display="none";
+  $("chat").style.display="flex";
+  $("hav").textContent=PS[p].i;
+  $("hav").style.background=PS[p].c;
+  $("hnm").textContent=PS[p].n;
+  $("log").innerHTML="";
+  $("log").appendChild(el("div","sysm","你們已成為好友,開始聊天吧"));
+  enter("Q1");
+}
+
+function botSay(t,cb){
+  var r=el("div","mrow");
+  var a=el("div","av",PS[cur].i);
+  a.style.background=PS[cur].c;a.style.width="34px";a.style.height="34px";a.style.fontSize="13px";
+  r.appendChild(a);
+  var b=el("div","bub in",'<span class="dots"><span></span><span></span><span></span></span>');
+  r.appendChild(b);
+  $("log").appendChild(r);scrollEnd();
+  var delay=Math.min(500+t.length*14,1600);
+  setTimeout(function(){b.innerHTML=esc(t);scrollEnd();if(cb)setTimeout(cb,350)},delay);
+}
+function meSay(t){
+  var r=el("div","mrow u");
+  r.appendChild(el("div","bub out",esc(t)));
+  $("log").appendChild(r);scrollEnd();
+}
+
+function enter(id){
+  var n=T[id];
+  if(n.warn){
+    $("log").appendChild(el("div","warnb","<b>⚠</b><span><b>警覺訊號</b>:對方開始談到投資。真實對話中,這就是該停下來的時刻。</span>"));
+    scrollEnd();
+  }
+  botSay(n.l[cur],function(){
+    if(n.shot){addShot();setTimeout(function(){showOpts(n)},650)}
+    else{showOpts(n)}
+  });
+}
+
+function addShot(){
+  var s=el("div","shot",
+    '<div class="hd"><span class="lg">WP 財富平台</span><span class="fk">體驗用假截圖</span></div>'+
+    '<div style="color:#888">帳戶總資產</div>'+
+    '<div class="amt">NT$8,742 <span class="up">+191.4%</span></div>'+
+    '<table><tr><td>入金</td><td>NT$3,000・30 天前</td></tr>'+
+    '<tr><td>累積收益</td><td style="color:#1C7A46">+NT$5,742</td></tr>'+
+    '<tr><td>出金</td><td style="color:#1C7A46">NT$2,000・已到帳</td></tr></table>');
+  $("log").appendChild(s);scrollEnd();
+}
+
+function showOpts(n){
+  var o=$("opts");o.innerHTML="";
+  if(n.fin){
+    var b1=el("button","optbtn add","加入老師好友");
+    b1.type="button";b1.onclick=function(){pick("(點了「加入好友」)",null,"E1")};
+    var b2=el("button","optbtn deny","拒絕");
+    b2.type="button";b2.onclick=function(){pick("(點了「拒絕」)",null,"E2")};
+    o.appendChild(b1);o.appendChild(b2);return;
+  }
+  n.o.forEach(function(op){
+    var b=el("button","optbtn",esc(op[0]));
+    b.type="button";
+    b.onclick=function(){pick(op[0],op[2],op[1])};
+    o.appendChild(b);
+  });
+}
+
+function pick(t,echo,next){
+  $("opts").innerHTML="";
+  meSay(t);
+  var go=function(){
+    if(next==="E1"||next==="E2"){setTimeout(function(){ending(next)},500)}
+    else{enter(next)}
+  };
+  if(echo){setTimeout(function(){botSay(echo,go)},350)}
+  else{setTimeout(go,500)}
+}
+
+function ending(e){
+  var r=$("reveal");
+  var top= e==="E1"
+    ? '<div class="big bad">等一下——</div>'+
+      '<p>這是詐騙慣用手法。你剛才點下的那顆按鈕,在現實中就是進入詐騙集團群組的入口。</p>'+
+      '<p>下一步會是:小額入金 → 帳面獲利 → 加碼 → 無法出金 → 對方人間蒸發。</p>'
+    : '<div class="big ok">恭喜,你守住了。</div>'+
+      '<p>但請記得:剛才對你說話的是機器,沒有照片、沒有語音、沒有三個月的噓寒問暖。真實的詐騙集團會花上數週建立感情——多數受害者,都曾說過「我不會上當」。</p>';
+  r.innerHTML=top+
+    '<p>不管是 Alex、Emily、Jason、小美還是 Mark——話術不同,但套路一樣。</p>'+
+    '<div class="stage"><b>養</b>建立信任,讓你覺得對方是朋友。剛才的每一句寒暄都是。</div>'+
+    '<div class="stage"><b>套</b>用「穩賺」「老師帶」「小額測試」降低警戒。截圖與名額都是道具。</div>'+
+    '<div class="stage"><b>殺</b>誘導入金,帳面獲利後加碼,出金時藉故拒絕,最後人間蒸發。</div>'+
+    '<div class="core">陌生人主動推薦投資,一律拒絕。<br>拿不定主意,撥打 <a href="tel:165">165</a> 反詐騙專線確認。</div>'+
+    '<button class="rbtn pri" type="button" onclick="replay()">換一個角色再玩一次</button>'+
+    '<button class="rbtn" type="button" onclick="location.href=\'tel:165\'">撥打 165 反詐騙專線</button>';
+  r.classList.add("on");
+}
+function replay(){
+  $("reveal").classList.remove("on");
+  $("chat").style.display="none";
+  $("opts").innerHTML="";
+  $("select").style.display="block";
+  cur=null;
+}
+</script>
+</body>
+</html>
